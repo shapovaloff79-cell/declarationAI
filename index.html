@@ -516,12 +516,6 @@
          * 5 єдиних критеріїв з окремими пресетами підказок для Студента та Викладача
          */
                 const UNIVERSITY_NAME = 'Полтавський університет економіки і торгівлі';
-        // ▼ Впишіть ПІБ укладача застосунку (відобразиться в підвалі сторінки). Якщо залишити порожнім — рядок не показується.
-        const COMPILER_NAME = 'Шаповалов Віталій Олегович';
-        // ▼ Які ШІ створювали початкову версію коду (напр.: ['ChatGPT', 'Google Gemini']). Якщо порожньо — буде загальне формулювання.
-        const APP_AI_ORIGIN = ['ChatGPT (OpenAI)', 'Google Gemini'];
-        // Перевірку, виправлення помилок і доопрацювання виконав:
-        const APP_AI_REVIEW = 'Claude (Anthropic)';
 
         const safeStorage = {
             get(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
@@ -1878,22 +1872,6 @@ document.getElementById('short-message-copy').addEventListener('click', async ()
                 if (e.key === 'Escape' && !modal.classList.contains('hidden')) document.getElementById('modal-cancel').click();
             });
 
-const uniEl = document.getElementById('uni-subtitle');
-            if (uniEl) uniEl.textContent = UNIVERSITY_NAME;
-const authorEl = document.getElementById('credits-author');
-            if (authorEl) {
-                authorEl.innerHTML = COMPILER_NAME
-                    ? `Розроблення структури, функціональної логіки та змістового наповнення застосунку: <strong class="font-semibold text-indigo-700 dark:text-indigo-300">${escapeHtml(COMPILER_NAME)}</strong>.`
-                    : '';
-            }
-            const creditsEl = document.getElementById('credits-line');
-            if (creditsEl) {
-                const aiList = [...new Set([...APP_AI_ORIGIN, APP_AI_REVIEW].filter(Boolean))];
-                const aiText = aiList.length
-                    ? aiList.slice(0, -1).join(', ') + (aiList.length > 1 ? ' й ' : '') + aiList[aiList.length - 1]
-                    : 'інструментів штучного інтелекту';
-                creditsEl.textContent = `Програмний код створено, перевірено та доопрацьовано за допомогою ${aiText}.`;
-            }
             // Initial render
             syncFormWithState();
             renderCriteriaForm();
