@@ -228,7 +228,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div class="sm:col-span-2">
                                 <label for="st_supervisor" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Науковий керівник (ПІБ, науковий ступінь, вчене звання)
+                                                                        Науковий керівник (необов’язково: ПІБ, науковий ступінь, вчене звання)
                                 </label>
                                 <input type="text" id="st_supervisor" placeholder="к.е.н., доц. Петренко Іван Васильович"
                                     class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition">
@@ -1292,8 +1292,7 @@ function getActiveVerificationStatements() {
                 if (empty(st.st_specialty)) issues.push('Не вказано спеціальність.');
                 if (st.st_workType === 'Інше' && empty(st.st_customWorkType)) issues.push('Не вказано вид роботи.');
                 if (empty(st.st_workTitle)) issues.push('Не вказано тему / назву роботи.');
-                if (empty(st.st_supervisor)) issues.push('Не вказано наукового керівника.');
-            } else {
+                           } else {
                 if (empty(st.tc_name)) issues.push('Не вказано ПІБ автора.');
                 if (empty(st.tc_position)) issues.push('Не вказано посаду.');
                 if (empty(st.tc_department)) issues.push('Не вказано кафедру.');
@@ -1374,13 +1373,14 @@ function getActiveVerificationStatements() {
                             </div>
                         </div>
 
+                                                ${state.st_supervisor.trim() ? `
                         <div class="flex justify-between items-end pt-3 border-t border-dashed border-gray-300">
                             <div class="font-bold">Ознайомлено:</div>
                             <div class="text-right">
                                 <div>___________________ / <span>${supervisor}</span> /</div>
                                 <div class="text-[10.5px] text-gray-600 pr-4">(підпис наукового керівника)</div>
                             </div>
-                        </div>
+                        </div>` : ''}
                     </div>
                 `;
             } else {
@@ -1524,8 +1524,10 @@ const matGen = escapeHtml(getTeacherWorkGenitive(state.tc_materialType));
 
             if (activeRole === 'student') {
                 text += `Дата: ${formatDateUkrainian(state.st_docDate)}\n`;
-                text += `Підпис автора: ___________________ / ${state.st_name.trim() || '________________'} /\n`;
-                text += `Ознайомлено (науковий керівник): ___________________ / ${state.st_supervisor.trim() || '________________'} /`;
+                                text += `Підпис автора: ___________________ / ${state.st_name.trim() || '________________'} /`;
+                if (state.st_supervisor.trim()) {
+                    text += `\nОзнайомлено (науковий керівник): ___________________ / ${state.st_supervisor.trim()} /`;
+                }
             } else {
                 text += `Дата: ${formatDateUkrainian(state.tc_docDate)}\n`;
                 text += `Підпис автора: ___________________ / ${state.tc_name.trim() || '________________'}${(state.tc_degree || '').trim() ? ', ' + state.tc_degree.trim() : ''} /`;
@@ -1702,8 +1704,8 @@ const rawTitleForDocx = isStudent ? state.st_workTitle : state.tc_materialTitle;
                 }),
                 new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 220 }, children: [new TextRun({ text: captionText, ...noteFont })] })
             );
-            if (isStudent) {
-                children.push(
+            if (isStudent && state.st_supervisor.trim()) {
+                children.push(            
                     new Paragraph({
                         spacing: { before: 120, after: 40 },
                         children: [
