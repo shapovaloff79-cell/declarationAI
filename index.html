@@ -1249,9 +1249,13 @@ function generateShortMessage() {
         workPhrase = `Під час підготовки ${workGen} ${topic}`.trim();
     }
 
-    if (state.aiUsageMode === 'none' || selected.length === 0) {
-        return `${workPhrase} інструменти штучного інтелекту не використовувалися.`;
-    }
+if (state.aiUsageMode === 'none') {
+    return `${workPhrase} інструменти штучного інтелекту не використовувалися.`;
+}
+
+if (selected.length === 0) {
+    return `${workPhrase} використання інструментів штучного інтелекту ще не конкретизовано.`;
+}
 
     const actionsList = selected.map(row => {
         const actions = row.actions
