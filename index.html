@@ -217,6 +217,13 @@
                             </div>
                         </div>
 
+                                                <div>
+                            <label for="st_discipline" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                                Освітній компонент (дисципліна)
+                            </label>
+                            <input type="text" id="st_discipline" placeholder="Наприклад: Економічна теорія"
+                                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition">
+                        </div>
                         <div>
                             <label for="st_workTitle" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                                 Назва роботи (тема) *
@@ -630,6 +637,7 @@
 st_workType: 'Кваліфікаційна робота',
                     st_customWorkType: '',
                     st_workTitle: '',
+                    st_discipline: '',
                     st_supervisor: '',
                     st_docDate: today,
                     aiUsageMode: 'used',
@@ -806,7 +814,9 @@ function getWorkTypeGenitive(workType) {
                 ? (drafts.teacher.tc_customMaterialType || '').trim()
                 : (drafts.student.st_customWorkType || '').trim();
             const effectiveType = typeLabel === 'Інше' ? currentCustom : typeLabel;
-            const prefix = WITHOUT_THEME_TYPES.includes(effectiveType) ? '' : ' на тему:';
+                        const disc = isTeacher ? '' : (drafts.student.st_discipline || '').replace(/\s+/g, ' ').trim().replace(/^«+|»+$/g, '').trim();
+            const discPart = disc ? ` з освітнього компонента «${disc}»` : '';
+            const prefix = WITHOUT_THEME_TYPES.includes(effectiveType) ? '' : `${discPart} на тему:`;
             return { prefix, title };
         }
 
@@ -892,6 +902,7 @@ function getWorkTypeGenitive(workType) {
                 customWorkEl.value = state.st_customWorkType || '';
                 customWorkEl.classList.toggle('hidden', state.st_workType !== 'Інше');
                 document.getElementById('st_workTitle').value = state.st_workTitle || '';
+                document.getElementById('st_discipline').value = state.st_discipline || '';
                 document.getElementById('st_supervisor').value = state.st_supervisor || '';
                 document.getElementById('st_docDate').value = state.st_docDate || '';
             } else {
@@ -1757,7 +1768,7 @@ const rawTitleForDocx = isStudent ? state.st_workTitle : state.tc_materialTitle;
             document.getElementById('role-btn-teacher').addEventListener('click', () => switchRole('teacher'));
 
             // Student Passport Listeners
-const stFieldIds = ['st_name', 'st_eduLevel', 'st_program', 'st_specialty', 'st_group', 'st_workType', 'st_customWorkType', 'st_workTitle', 'st_supervisor', 'st_docDate'];
+const stFieldIds = ['st_name', 'st_eduLevel', 'st_program', 'st_specialty', 'st_group', 'st_workType', 'st_customWorkType', 'st_workTitle', 'st_discipline', 'st_supervisor', 'st_docDate'];
             stFieldIds.forEach(id => {
                 const el = document.getElementById(id);
                 const evt = el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
