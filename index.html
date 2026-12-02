@@ -721,35 +721,19 @@ st_workType: 'Кваліфікаційна робота',
                 toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
             }, 3000);
         }
-
 function initTheme() {
     const savedTheme = safeStorage.get(STORAGE_KEYS.theme);
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeToggleLabel = document.getElementById('theme-toggle-label');
-
-    function updateThemeButton(isDark) {
-        themeToggleLabel.textContent = isDark
-            ? 'Увімкнути світлу тему'
-            : 'Увімкнути темну тему';
-
-        themeToggle.querySelector('i').setAttribute(
-            'data-lucide',
-            isDark ? 'sun' : 'moon'
-        );
-
-        lucide.createIcons();
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
     }
 
-    const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-    document.documentElement.classList.toggle('dark', isDark);
-    updateThemeButton(isDark);
-
-    themeToggle.addEventListener('click', () => {
+    document.getElementById('theme-toggle').addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
         safeStorage.set(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
-        updateThemeButton(isDark);
     });
 }
 
