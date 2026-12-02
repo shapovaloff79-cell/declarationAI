@@ -96,10 +96,11 @@
                     <span class="hidden md:inline">Очистити форму</span>
                 </button>
 
-<button id="theme-toggle" type="button" aria-label="Змінити тему"
-    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 transition-colors">
+<button id="theme-toggle" type="button"
+    aria-label="Увімкнути темну тему"
+    title="Увімкнути темну тему"
+    class="w-10 h-10 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors">
     <i data-lucide="moon" class="w-5 h-5"></i>
-    <span id="theme-toggle-label">Увімкнути темну тему</span>
 </button>
             </div>
         </div>
@@ -724,16 +725,31 @@ st_workType: 'Кваліфікаційна робота',
 function initTheme() {
     const savedTheme = safeStorage.get(STORAGE_KEYS.theme);
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const themeToggle = document.getElementById('theme-toggle');
 
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.classList.add('dark');
-    } else {
-        document.documentElement.classList.remove('dark');
+    function updateThemeButton(isDark) {
+        const label = isDark
+            ? 'Увімкнути світлу тему'
+            : 'Увімкнути темну тему';
+
+        themeToggle.setAttribute('aria-label', label);
+        themeToggle.setAttribute('title', label);
+
+        themeToggle.innerHTML = `
+            <i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-5 h-5"></i>
+        `;
+
+        lucide.createIcons();
     }
 
-    document.getElementById('theme-toggle').addEventListener('click', () => {
+    const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+    document.documentElement.classList.toggle('dark', isDark);
+    updateThemeButton(isDark);
+
+    themeToggle.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
         safeStorage.set(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+        updateThemeButton(isDark);
     });
 }
 
