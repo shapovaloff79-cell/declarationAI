@@ -96,11 +96,11 @@
                     <span class="hidden md:inline">Очистити форму</span>
                 </button>
 
-                <button id="theme-toggle" type="button" aria-label="Змінити тему"
-                    class="p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors">
-                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
-                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
-                </button>
+<button id="theme-toggle" type="button" aria-label="Змінити тему"
+    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 transition-colors">
+    <i data-lucide="moon" class="w-5 h-5"></i>
+    <span id="theme-toggle-label">Увімкнути темну тему</span>
+</button>
             </div>
         </div>
     </header>
@@ -722,20 +722,36 @@ st_workType: 'Кваліфікаційна робота',
             }, 3000);
         }
 
-        function initTheme() {
-            const savedTheme = safeStorage.get(STORAGE_KEYS.theme);
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
+function initTheme() {
+    const savedTheme = safeStorage.get(STORAGE_KEYS.theme);
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-            document.getElementById('theme-toggle').addEventListener('click', () => {
-                const isDark = document.documentElement.classList.toggle('dark');
-                safeStorage.set(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
-            });
-        }
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleLabel = document.getElementById('theme-toggle-label');
+
+    function updateThemeButton(isDark) {
+        themeToggleLabel.textContent = isDark
+            ? 'Увімкнути світлу тему'
+            : 'Увімкнути темну тему';
+
+        themeToggle.querySelector('i').setAttribute(
+            'data-lucide',
+            isDark ? 'sun' : 'moon'
+        );
+
+        lucide.createIcons();
+    }
+
+    const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+    document.documentElement.classList.toggle('dark', isDark);
+    updateThemeButton(isDark);
+
+    themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        safeStorage.set(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+        updateThemeButton(isDark);
+    });
+}
 
         function escapeHtml(str) {
             if (!str) return '';
