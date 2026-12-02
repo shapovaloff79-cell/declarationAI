@@ -735,9 +735,10 @@ function initTheme() {
         themeToggle.setAttribute('aria-label', label);
         themeToggle.setAttribute('title', label);
 
-        themeToggle.innerHTML = `
-            <i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-5 h-5"></i>
-        `;
+themeToggle.innerHTML = `
+    <span class="${!isDark ? 'text-amber-500' : 'text-slate-400'} text-lg" aria-hidden="true">☀</span>
+    <span class="${isDark ? 'text-sky-400' : 'text-slate-400'} text-lg" aria-hidden="true">☾</span>
+`;
     }
 
     const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
